@@ -1,0 +1,85 @@
+name: Import official Telegram Android source
+
+on:
+  push:
+    branches:
+      - migration/telegram-android
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-android-import
+  cancel-in-progress: false
+
+jobs:
+  import-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import official Telegram Android tree
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream https://github.com/TelegramMessenger/Telegram-Android.git
+          git fetch --no-tags --depth=1 upstream master
+
+          # Keep this importer in the resulting repository after replacing the project tree.
+          git show HEAD:.github/workflows/import-telegram-android.yml > /tmp/import-telegram-android.yml
+
+          # Replace the working tree with the complete tracked upstream tree.
+          # Git submodules remain proper gitlinks and are initialized by the build checkout.
+          git read-tree --reset -u upstream/master
+
+          mkdir -p .github/workflows
+          cp /tmp/import-telegram-android.yml .github/workflows/import-telegram-android.yml
+
+          cat > README.md <<'EOF'
+          # SuyzissGram Next
+
+          An unofficial Android Telegram client based on the official
+          [Telegram-Android source](https://github.com/TelegramMessenger/Telegram-Android).
+
+          ## Project direction
+
+          The standard Telegram Android interface and core behavior remain the foundation.
+          SuyzissGram-specific work will be added on top: optional interface and chat
+          enhancements, extra settings, themes, and a plugin system with explicit
+          permission boundaries.
+
+          ## Build requirements
+
+          Follow the upstream compilation guide in this repository's source tree.
+          Use your own Telegram API ID and API hash. Replace upstream sample configuration,
+          Firebase configuration, and signing material before distributing builds.
+          Never commit private API credentials or personal signing keys.
+
+          ## Upstream and licensing
+
+          This project incorporates the official Telegram for Android source. Preserve
+          all upstream copyright notices, license files, and third-party notices.
+          The upstream repository identifies its license as GPL-2.0; modifications and
+          distribution must comply with that license and the terms of included components.
+
+          SuyzissGram Next is an independent, unofficial project and is not affiliated
+          with or endorsed by Telegram.
+          EOF
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The imported source tree is already up to date."
+            exit 0
+          fi
+
+          git commit -m "chore: import official Telegram Android source"
+          git push origin "HEAD:${BRANCH_NAME}"
