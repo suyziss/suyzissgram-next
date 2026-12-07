@@ -1,0 +1,1 @@
+# SuyzissGram ProGuard rules
