@@ -34,7 +34,6 @@ jobs:
 
       - name: Build TDLib Android JNI runtime (arm64-v8a)
         run: |
-          # Keep the native build aligned with the app's minSdk (26) and ARM64 target.
           sed -i 's|build-tdlib.sh SDK "$ANDROID_NDK_VERSION" openssl "$ANDROID_STL" "$TDLIB_INTERFACE"|build-tdlib.sh SDK "$ANDROID_NDK_VERSION" openssl "$ANDROID_STL" "$TDLIB_INTERFACE" 26 "arm64-v8a"|' tdlib-src/example/android/Dockerfile
           docker buildx build --platform linux/amd64 \
             --build-arg TDLIB_INTERFACE=JSONJava \
@@ -47,6 +46,9 @@ jobs:
           test -f app/src/main/jniLibs/arm64-v8a/libtdjsonjava.so
 
       - name: Build debug APK
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Upload debug APK
