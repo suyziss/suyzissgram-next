@@ -1,9 +1,6 @@
 name: Import official Telegram Android source
 
 on:
-  push:
-    branches:
-      - migration/telegram-android
   workflow_dispatch:
 
 permissions:
