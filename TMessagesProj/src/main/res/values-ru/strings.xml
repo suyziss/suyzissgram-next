@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+    <string name="AppName">SuyzissGram</string>
+    <string name="AppNameBeta">SuyzissGram</string>
+    <string name="SuyzissGramSettings">Настройки SuyzissGram</string>
+    <string name="SuyzissGramSettingsInfo">Кастомизация, настройки чатов и плагины</string>
+    <string name="SuyzissCategoryMain">Основные</string>
+    <string name="SuyzissCategoryAppearance">Внешний вид</string>
+    <string name="SuyzissCategoryChats">Чаты</string>
+    <string name="SuyzissCategoryPlugins">Плагины</string>
+    <string name="SuyzissCategoryOther">Другое</string>
+    <string name="SuyzissComingSoon">Раздел находится в разработке. Стандартные настройки Telegram продолжают работать.</string>
+    <string name="SuyzissPluginEmpty">Нет установленных плагинов</string>
+    <string name="SuyzissPluginSdkStatus">SDK плагинов разрабатывается. Запуск внешнего кода пока не включён.</string>
+
 <resources>
     <string name="AppName">Telegram</string>
     <string name="AppNameBeta">Telegram Beta</string>
