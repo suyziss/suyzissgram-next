@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+    <string name="AppName">SuyzissGram</string>
+    <string name="AppNameBeta">SuyzissGram</string>
+    <string name="SuyzissGramSettings">SuyzissGram settings</string>
+    <string name="SuyzissGramSettingsInfo">Customization, chat options and plugins</string>
+    <string name="SuyzissCategoryMain">Main</string>
+    <string name="SuyzissCategoryAppearance">Appearance</string>
+    <string name="SuyzissCategoryChats">Chats</string>
+    <string name="SuyzissCategoryPlugins">Plugins</string>
+    <string name="SuyzissCategoryOther">Other</string>
+    <string name="SuyzissComingSoon">This section is being implemented. Existing Telegram settings continue to work.</string>
+    <string name="SuyzissPluginEmpty">No plugins installed</string>
+    <string name="SuyzissPluginSdkStatus">Plugin SDK is under development. External code execution is not enabled yet.</string>
+
 <resources>
     <string name="AppName">Telegram</string>
     <string name="AppNameBeta">Telegram Beta</string>
