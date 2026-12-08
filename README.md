@@ -12,7 +12,6 @@ SuyzissGram keeps the original Telegram Android experience as its foundation whi
 
 ## English
 
-<a id="english"></a>
 
 ### Navigation
 - [Overview](#overview)
@@ -122,7 +121,6 @@ SuyzissGram Next is an independent, unofficial project. It is not affiliated wit
 
 ## Русский
 
-<a id="русский"></a>
 
 ### Навигация
 - [О проекте](#о-проекте)
