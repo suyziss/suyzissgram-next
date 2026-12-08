@@ -52,7 +52,7 @@ Contributions and ideas are welcome. Please preserve upstream notices, follow th
 
 ### License
 
-SuyzissGram includes code from [Telegram for Android](https://github.com/TelegramMessenger/Telegram-Android). Preserve applicable copyright notices and license terms when modifying or redistributing the project. Third-party components may have separate licenses.
+SuyzissGram is distributed under **GNU GPL-2.0-only**. It includes code from [Telegram for Android](https://github.com/TelegramMessenger/Telegram-Android), which is also licensed under GPL-2.0. The full license text is available in the [LICENSE](LICENSE) file. Preserve all upstream copyright notices; third-party components may have separate licenses.
 
 SuyzissGram is an independent, unofficial project and is not affiliated with Telegram.
 
@@ -115,6 +115,6 @@ GitHub Actions собирает вариант `assembleAfatDebug` и загру
 
 ### Лицензия
 
-SuyzissGram включает код [Telegram for Android](https://github.com/TelegramMessenger/Telegram-Android). При изменении и распространении проекта необходимо соблюдать применимые лицензии и сохранять уведомления об авторских правах. Сторонние компоненты могут иметь отдельные лицензии.
+SuyzissGram распространяется по лицензии **GNU GPL-2.0-only** и включает код [Telegram for Android](https://github.com/TelegramMessenger/Telegram-Android), также распространяемый по GPL-2.0. Полный текст лицензии находится в файле [LICENSE](LICENSE). Сохраняйте все исходные уведомления об авторских правах; сторонние компоненты могут иметь отдельные лицензии.
 
 SuyzissGram — независимый неофициальный проект, не связанный с Telegram.
