@@ -70,7 +70,7 @@ public class SuyzissSettingsActivity extends UniversalFragment {
             items.add(UItem.asButton(CATEGORY_MAIN, R.drawable.settings_account, getString(R.string.SuyzissCategoryMain)));
             items.add(UItem.asButton(CATEGORY_APPEARANCE, R.drawable.settings_language, getString(R.string.SuyzissCategoryAppearance)));
             items.add(UItem.asButton(CATEGORY_CHATS, R.drawable.settings_chat, getString(R.string.SuyzissCategoryChats)));
-            items.add(UItem.asButton(CATEGORY_PLUGINS, R.drawable.msg_bot, getString(R.string.SuyzissCategoryPlugins)));
+            items.add(UItem.asButton(CATEGORY_PLUGINS, R.drawable.settings_data, getString(R.string.SuyzissCategoryPlugins)));
             items.add(UItem.asButton(CATEGORY_OTHER, R.drawable.settings_data, getString(R.string.SuyzissCategoryOther)));
             items.add(UItem.asShadow(getString(R.string.SuyzissComingSoon)));
             return;
