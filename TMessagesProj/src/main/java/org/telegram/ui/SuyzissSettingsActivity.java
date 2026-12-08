@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.View;
 
 import org.telegram.messenger.R;
+import org.telegram.messenger.LocaleController;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -55,36 +56,36 @@ public class SuyzissSettingsActivity extends UniversalFragment {
 
     @Override
     protected CharSequence getTitle() {
-        if (category == CATEGORY_MAIN) return getString(R.string.SuyzissCategoryMain);
-        if (category == CATEGORY_APPEARANCE) return getString(R.string.SuyzissCategoryAppearance);
-        if (category == CATEGORY_CHATS) return getString(R.string.SuyzissCategoryChats);
-        if (category == CATEGORY_PLUGINS) return getString(R.string.SuyzissCategoryPlugins);
-        if (category == CATEGORY_OTHER) return getString(R.string.SuyzissCategoryOther);
-        return getString(R.string.SuyzissGramSettings);
+        if (category == CATEGORY_MAIN) return LocaleController.getString("SuyzissCategoryMain", R.string.SuyzissCategoryMain);
+        if (category == CATEGORY_APPEARANCE) return LocaleController.getString("SuyzissCategoryAppearance", R.string.SuyzissCategoryAppearance);
+        if (category == CATEGORY_CHATS) return LocaleController.getString("SuyzissCategoryChats", R.string.SuyzissCategoryChats);
+        if (category == CATEGORY_PLUGINS) return LocaleController.getString("SuyzissCategoryPlugins", R.string.SuyzissCategoryPlugins);
+        if (category == CATEGORY_OTHER) return LocaleController.getString("SuyzissCategoryOther", R.string.SuyzissCategoryOther);
+        return LocaleController.getString("SuyzissGramSettings", R.string.SuyzissGramSettings);
     }
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         if (category == 0) {
-            items.add(UItem.asHeader(getString(R.string.SuyzissGramSettings)));
-            items.add(UItem.asButton(CATEGORY_MAIN, R.drawable.settings_account, getString(R.string.SuyzissCategoryMain)));
-            items.add(UItem.asButton(CATEGORY_APPEARANCE, R.drawable.settings_language, getString(R.string.SuyzissCategoryAppearance)));
-            items.add(UItem.asButton(CATEGORY_CHATS, R.drawable.settings_chat, getString(R.string.SuyzissCategoryChats)));
-            items.add(UItem.asButton(CATEGORY_PLUGINS, R.drawable.settings_data, getString(R.string.SuyzissCategoryPlugins)));
-            items.add(UItem.asButton(CATEGORY_OTHER, R.drawable.settings_data, getString(R.string.SuyzissCategoryOther)));
-            items.add(UItem.asShadow(getString(R.string.SuyzissComingSoon)));
+            items.add(UItem.asHeader(LocaleController.getString("SuyzissGramSettings", R.string.SuyzissGramSettings)));
+            items.add(UItem.asButton(CATEGORY_MAIN, R.drawable.settings_account, LocaleController.getString("SuyzissCategoryMain", R.string.SuyzissCategoryMain)));
+            items.add(UItem.asButton(CATEGORY_APPEARANCE, R.drawable.settings_language, LocaleController.getString("SuyzissCategoryAppearance", R.string.SuyzissCategoryAppearance)));
+            items.add(UItem.asButton(CATEGORY_CHATS, R.drawable.settings_chat, LocaleController.getString("SuyzissCategoryChats", R.string.SuyzissCategoryChats)));
+            items.add(UItem.asButton(CATEGORY_PLUGINS, R.drawable.settings_data, LocaleController.getString("SuyzissCategoryPlugins", R.string.SuyzissCategoryPlugins)));
+            items.add(UItem.asButton(CATEGORY_OTHER, R.drawable.settings_data, LocaleController.getString("SuyzissCategoryOther", R.string.SuyzissCategoryOther)));
+            items.add(UItem.asShadow(LocaleController.getString("SuyzissComingSoon", R.string.SuyzissComingSoon)));
             return;
         }
 
         if (category == CATEGORY_PLUGINS) {
-            items.add(UItem.asHeader(getString(R.string.SuyzissCategoryPlugins)));
-            items.add(UItem.asHeader(getString(R.string.SuyzissPluginEmpty)));
-            items.add(UItem.asShadow(getString(R.string.SuyzissPluginSdkStatus)));
+            items.add(UItem.asHeader(LocaleController.getString("SuyzissCategoryPlugins", R.string.SuyzissCategoryPlugins)));
+            items.add(UItem.asHeader(LocaleController.getString("SuyzissPluginEmpty", R.string.SuyzissPluginEmpty)));
+            items.add(UItem.asShadow(LocaleController.getString("SuyzissPluginSdkStatus", R.string.SuyzissPluginSdkStatus)));
             return;
         }
 
         items.add(UItem.asHeader(getTitle()));
-        items.add(UItem.asShadow(getString(R.string.SuyzissComingSoon)));
+        items.add(UItem.asShadow(LocaleController.getString("SuyzissComingSoon", R.string.SuyzissComingSoon)));
     }
 
     @Override
