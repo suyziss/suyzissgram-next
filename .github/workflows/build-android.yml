@@ -82,7 +82,21 @@ jobs:
       - name: Build vanilla Telegram-based debug APK (includes ARM64)
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace :TMessagesProj_App:assembleAfatDebug
+          # Maven Central can temporarily rate-limit GitHub-hosted runners (HTTP 429).
+          # Retry dependency resolution with fewer concurrent workers and backoff.
+          for attempt in 1 2 3 4; do
+            echo "Gradle build attempt $attempt/4"
+            if ./gradlew --no-daemon --max-workers=2 --stacktrace :TMessagesProj_App:assembleAfatDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              delay=$((attempt * 45))
+              echo "Build failed; retrying in ${delay}s..."
+              sleep "$delay"
+            fi
+          done
+          echo "Gradle build failed after 4 attempts."
+          exit 1
 
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
