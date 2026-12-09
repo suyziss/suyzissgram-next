@@ -24,7 +24,6 @@ public class SuyzissSettingsActivity extends UniversalFragment {
     private static final int CATEGORY_APPEARANCE = 2;
     private static final int CATEGORY_CHATS = 3;
     private static final int CATEGORY_PLUGINS = 4;
-    private static final int CATEGORY_OTHER = 5;
 
     private static final int OPEN_LANGUAGE = 10;
     private static final int OPEN_NOTIFICATIONS = 11;
@@ -71,7 +70,6 @@ public class SuyzissSettingsActivity extends UniversalFragment {
         if (category == CATEGORY_APPEARANCE) return LocaleController.getString("SuyzissCategoryAppearance", R.string.SuyzissCategoryAppearance);
         if (category == CATEGORY_CHATS) return LocaleController.getString("SuyzissCategoryChats", R.string.SuyzissCategoryChats);
         if (category == CATEGORY_PLUGINS) return LocaleController.getString("SuyzissCategoryPlugins", R.string.SuyzissCategoryPlugins);
-        if (category == CATEGORY_OTHER) return LocaleController.getString("SuyzissCategoryOther", R.string.SuyzissCategoryOther);
         return LocaleController.getString("SuyzissGramSettings", R.string.SuyzissGramSettings);
     }
 
@@ -83,7 +81,6 @@ public class SuyzissSettingsActivity extends UniversalFragment {
             items.add(UItem.asButton(CATEGORY_APPEARANCE, R.drawable.settings_language, LocaleController.getString("SuyzissCategoryAppearance", R.string.SuyzissCategoryAppearance)));
             items.add(UItem.asButton(CATEGORY_CHATS, R.drawable.settings_chat, LocaleController.getString("SuyzissCategoryChats", R.string.SuyzissCategoryChats)));
             items.add(UItem.asButton(CATEGORY_PLUGINS, R.drawable.settings_data, LocaleController.getString("SuyzissCategoryPlugins", R.string.SuyzissCategoryPlugins)));
-            items.add(UItem.asButton(CATEGORY_OTHER, R.drawable.settings_data, LocaleController.getString("SuyzissCategoryOther", R.string.SuyzissCategoryOther)));
             return;
         }
 
@@ -122,7 +119,7 @@ public class SuyzissSettingsActivity extends UniversalFragment {
 
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
-        if (category == 0 && item.id >= CATEGORY_MAIN && item.id <= CATEGORY_OTHER) {
+        if (category == 0 && item.id >= CATEGORY_MAIN && item.id <= CATEGORY_PLUGINS) {
             presentFragment(new SuyzissSettingsActivity(item.id));
             return;
         }
