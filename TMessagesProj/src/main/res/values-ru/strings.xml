@@ -274,4 +274,7 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
+    <string name="SuyzissOpenThemes">Темы и цвета</string>
+    <string name="SuyzissOpenNightMode">Ночной режим</string>
+    <string name="SuyzissOpenChatAppearance">Оформление и вид чатов</string>
 </resources>
