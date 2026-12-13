@@ -12,6 +12,13 @@ on:
       - 'TMessagesProj_Modules/**'
       - 'buildSrc/**'
       - 'gradle/**'
+      - 'gradlew'
+      - 'gradle.properties'
+      - 'settings.gradle'
+      - 'settings.gradle.kts'
+      - 'build.gradle'
+      - 'build.gradle.kts'
+      - '.gitmodules'
       - '*.gradle'
       - '*.gradle.kts'
 
