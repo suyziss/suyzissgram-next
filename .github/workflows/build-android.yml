@@ -87,6 +87,8 @@ jobs:
           PY
 
       - name: Build vanilla Telegram-based debug APK (includes ARM64)
+        env:
+          ORG_GRADLE_PROJECT_GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
         run: |
           chmod +x ./gradlew
           # Maven Central can temporarily rate-limit GitHub-hosted runners (HTTP 429).

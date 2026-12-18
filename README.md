@@ -39,6 +39,9 @@ GitHub Actions builds the `assembleAfatDebug` variant and uploads the APK artifa
 Required repository secrets:
 - `TELEGRAM_API_ID`
 - `TELEGRAM_API_HASH`
+- `GOOGLE_MAPS_API_KEY` (optional; Maps features remain unavailable when omitted)
+
+For local builds, provide `GOOGLE_MAPS_API_KEY` as a Gradle project property or environment variable. Restrict the key in Google Cloud Console to the Android package name and signing certificate fingerprints used by your builds.
 
 For a local build:
 

@@ -1,6 +1,12 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.telegram.build-app-plugin'
 
+// Keep Google Maps credentials out of source control. Empty key disables Maps until configured.
+def googleMapsApiKey = providers.gradleProperty('GOOGLE_MAPS_API_KEY')
+        .orElse(providers.environmentVariable('GOOGLE_MAPS_API_KEY'))
+        .orElse('')
+        .get()
+
 repositories {
     mavenCentral()
     google()
@@ -26,6 +32,7 @@ android {
     buildToolsVersion '36.0.0'
 
     defaultConfig.applicationId = APP_PACKAGE
+    defaultConfig.manifestPlaceholders = [googleMapsApiKey: googleMapsApiKey]
 
 
     lint {
